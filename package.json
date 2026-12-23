@@ -1,0 +1,54 @@
+{
+  "name": "france-indemnite-licenciement-2027",
+  "version": "1.0.0",
+  "description": "Moteur de calcul open source des indemnités de licenciement, rupture conventionnelle et PSE en France : budget 2027, case 0XX et CSG/CRDS.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./data": "./data/baremes-2026-2027.json"
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "example": "tsx examples/compare-2026-2027.ts"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "keywords": [
+    "france",
+    "impots",
+    "budget-2027",
+    "licenciement",
+    "rupture-conventionnelle",
+    "pse",
+    "pass",
+    "csg-crds",
+    "case-0xx",
+    "fiscalite",
+    "severance-pay"
+  ],
+  "homepage": "https://licenciementnet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lzlz4466/france-indemnite-licenciement-2027.git"
+  },
+  "bugs": "https://github.com/lzlz4466/france-indemnite-licenciement-2027/issues",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

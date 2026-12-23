@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "titre": "Barèmes fiscaux et sociaux des indemnités de rupture en France, 2026-2027",
+    "devise": "EUR",
+    "derniere_verification": "2026-12-23",
+    "licence": "MIT",
+    "avertissement": "Projet indépendant, sans lien avec une administration. Ne constitue pas un conseil fiscal ou juridique."
+  },
+  "pass": {
+    "2026": {
+      "annuel": 48060,
+      "mensuel": 4005,
+      "texte": "Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026",
+      "reference": "JORFTEXT000053143451",
+      "source": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053143451"
+    },
+    "2027": {
+      "annuel": 48900,
+      "mensuel": 4075,
+      "texte": "Arrêté du 18 novembre 2026 portant fixation du plafond de la sécurité sociale pour l'année 2027",
+      "reference": "JORFTEXT000055159295",
+      "source": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055159295"
+    }
+  },
+  "indemnite_legale": {
+    "anciennete_minimale_mois": 8,
+    "seuil_annees": 10,
+    "fraction_jusqu_au_seuil": { "numerateur": 1, "denominateur": 4 },
+    "fraction_au_dela_du_seuil": { "numerateur": 1, "denominateur": 3 },
+    "salaire_de_reference": "Le plus favorable entre la moyenne mensuelle des 12 derniers mois et celle des 3 derniers mois (primes proratisées), art. R1234-4",
+    "textes": ["Code du travail, art. L1234-9", "Code du travail, art. R1234-1", "Code du travail, art. R1234-2", "Code du travail, art. R1234-4"],
+    "source": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000018537572"
+  },
+  "exoneration_impot": {
+    "ancien_regime": {
+      "texte": "CGI, art. 80 duodecies (rédaction antérieure à la loi de finances pour 2027)",
+      "plafond_pass": 6,
+      "multiple_remuneration_annuelle": 2,
+      "fraction_indemnite_totale": 0.5,
+      "pse_exonere_en_totalite": true,
+      "regle": "La plus élevée des trois limites : montant légal ou conventionnel ; 2 × la rémunération brute de l'année précédente ; 50 % de l'indemnité. Les deux dernières sont bornées à 6 PASS.",
+      "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041464202/"
+    },
+    "budget_2027": {
+      "texte": "PLF 2027, art. 2 (texte adopté n° 413 du 18 décembre 2026)",
+      "plafond_pass": 1,
+      "pse_exonere_en_totalite": false,
+      "regle": "Seule la fraction de l'ensemble des indemnités qui excède 1 PASS, en vigueur à la date du versement, est imposable.",
+      "source": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire"
+    }
+  },
+  "impot_revenu_2027": {
+    "revenus_de": 2026,
+    "texte": "CGI, art. 197, modifié par le PLF 2027, art. 2 (texte adopté n° 413)",
+    "unite": "revenu net imposable par part de quotient familial",
+    "tranches": [
+      { "au_dela_de": 0, "taux": 0 },
+      { "au_dela_de": 11855, "taux": 0.11 },
+      { "au_dela_de": 30230, "taux": 0.3 },
+      { "au_dela_de": 86438, "taux": 0.41 },
+      { "au_dela_de": 185919, "taux": 0.45 }
+    ],
+    "source": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire"
+  },
+  "systeme_du_quotient": {
+    "texte": "CGI, art. 163-0 A",
+    "formulaire": "2042 C",
+    "case": "0XX",
+    "diviseur": 4,
+    "formule": "4 × (IR(R + I/4) - IR(R))",
+    "variables": { "R": "revenu net imposable ordinaire du foyer", "I": "fraction imposable de l'indemnité" },
+    "periode_declaration": "avril 2027",
+    "condition": "En principe, le revenu exceptionnel doit dépasser la moyenne des revenus nets imposables des trois dernières années. Des exceptions existent : voir le BOFiP.",
+    "source": "https://www.impots.gouv.fr/particulier/questions/afin-deviter-une-imposition-importante-puis-je-beneficier-du-systeme-du",
+    "doctrine": "https://bofip.impots.gouv.fr/bofip/4620-PGP.html/identifiant=BOI-IR-LIQ-20-30-20-20160720"
+  },
+  "social": {
+    "csg_crds": {
+      "taux": 0.097,
+      "taux_csg": 0.092,
+      "taux_crds": 0.005,
+      "abattement_1_75_applicable": false,
+      "regle": "Due sur la fraction qui excède le montant légal ou conventionnel, sans l'abattement de 1,75 % pour frais professionnels."
+    },
+    "seuils_pass": {
+      "exclusion_cotisations": 2,
+      "assujettissement_integral_mandataire_social": 5,
+      "assujettissement_integral": 10
+    },
+    "champ": "Régime social en vigueur pour les ruptures prenant effet au plus tard le 31 décembre 2026.",
+    "source": "https://www.urssaf.fr/accueil/employeur/embaucher-gerer-salaries/gerer-fin-relation-travail/rupture-conventionnelle.html"
+  },
+  "contribution_patronale_rupture_conventionnelle": {
+    "taux": 0.4,
+    "taux_avant_2026": 0.3,
+    "redevable": "employeur",
+    "assiette": "Fraction de l'indemnité exclue des cotisations de sécurité sociale",
+    "textes": ["LFSS 2026 (loi n° 2025-1403), art. 15", "CSS, art. L137-12"],
+    "source": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053282399/2026-01-13"
+  },
+  "etat_legislatif": {
+    "plf_2027": {
+      "statut": "Considéré comme adopté le 18 décembre 2026 (art. 49, al. 3), non promulgué au 23 décembre 2026",
+      "affaire": "2026-919 DC",
+      "statut_affaire": "en instance",
+      "date_decision": null,
+      "source": "https://www.assemblee-nationale.fr/dyn/17/dossiers/PLF_2027",
+      "suivi": "https://www.conseil-constitutionnel.fr/les-decisions/affaires-en-instance"
+    },
+    "plfss_2027_art_8": {
+      "applique_par_le_moteur": false,
+      "statut": "Adopté le 18 décembre 2026 (texte n° 412), non promulgué au 23 décembre 2026",
+      "effet": "Pour les ruptures prenant effet à compter du 1er janvier 2027, l'exclusion de CSG/CRDS et de cotisations serait fixée à 1 PASS, avec une dérogation pour certains PSE validés ou homologués avant le 31 décembre 2026.",
+      "source": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0412_texte-adopte-provisoire"
+    }
+  }
+}
