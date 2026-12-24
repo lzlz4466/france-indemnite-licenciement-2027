@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "france-indemnite-licenciement"
+version = "1.0.0"
+description = "Indemnités de rupture en France : indemnité légale, fiscalité 2026-2027 (PASS, case 0XX, CSG/CRDS), ISRC des agents publics et calendrier de rupture conventionnelle."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "LicenciementNet", email = "contact@licenciementnet.com" }]
+keywords = [
+  "france",
+  "licenciement",
+  "rupture-conventionnelle",
+  "indemnite-legale",
+  "isrc",
+  "fonction-publique",
+  "pse",
+  "pass",
+  "csg-crds",
+  "case-0xx",
+  "severance-pay",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Legal Industry",
+  "Natural Language :: French",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business :: Financial",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://licenciementnet.com/"
+"Simulateur fiscal 2027" = "https://licenciementnet.com/"
+"Calculateur ISRC 2026-746" = "https://licenciementnet.com/rupture-conventionnelle-fonction-publique"
+"Calendrier DREETS" = "https://licenciementnet.com/calendrier-rupture-conventionnelle"
+"Guide plafond 1 PASS" = "https://licenciementnet.com/plafond-48060-pass-2026-2027"
+Repository = "https://github.com/lzlz4466/france-indemnite-licenciement-2027"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+france_indemnite_licenciement = ["py.typed"]
