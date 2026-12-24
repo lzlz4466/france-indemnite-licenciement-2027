@@ -6,7 +6,7 @@
 
 Ce dépôt contient le moteur de calcul (TypeScript, sans dépendance d'exécution), les barèmes en JSON avec leurs sources officielles, et les tests qui vérifient chaque montant ci-dessus.
 
-**Sans installation :** [simulateur en ligne, gratuit et sans inscription](https://licenciementnet.com/?utm_source=github&utm_medium=article&utm_campaign=home_202612&utm_content=readme-rules).
+**Sans installation :** [simulateur en ligne, gratuit et sans inscription](https://licenciementnet.com/).
 
 > **État du droit au 23 décembre 2026.** Le budget 2027 est considéré comme adopté depuis le 18 décembre, mais n'est pas promulgué. Le Conseil constitutionnel est saisi (affaire 2026-919 DC), notamment de l'application du plafond aux indemnités versées dès 2026. Le moteur calcule les deux issues.
 
@@ -40,7 +40,30 @@ Hypothèses : licenciement hors PSE, salarié non mandataire, 55 000 € brut l'
 
 **Rupture prenant effet en 2027 :** le tableau 2027 suppose une indemnité versée en 2027 pour une rupture ayant pris effet au plus tard le 31 décembre 2026. Au-delà, la CSG/CRDS pourrait changer : voir [Limites](#limites).
 
-## Utiliser le moteur
+## Installation (npm)
+
+Il faut Node.js 20.10 ou plus récent. Le paquet est un module ES, types TypeScript inclus.
+
+```bash
+npm install france-indemnite-licenciement-2027
+```
+
+```ts
+import { REFERENCE_CASE, compareRetroactivity, simulate } from 'france-indemnite-licenciement-2027';
+
+// 100 000 € versés en 2026, plafond de 1 PASS
+const resultat = simulate({ ...REFERENCE_CASE, total: 100_000 });
+console.log(resultat.net.toFixed(2)); // 76173.00
+console.log(resultat.tax.saving.toFixed(2)); // 1155.22, gain de la case 0XX
+
+// 65 000 € : plafond validé ou rétroactivité censurée (affaire 2026-919 DC)
+const ecart = compareRetroactivity({ ...REFERENCE_CASE, total: 65_000 });
+console.log(ecart.netGain.toFixed(2)); // 5082.00
+```
+
+Les barèmes seuls : `import baremes from 'france-indemnite-licenciement-2027/data/baremes-2026-2027.json' with { type: 'json' };`
+
+## Utiliser le moteur depuis les sources
 
 Il faut Node.js 20.10 ou plus récent, et pnpm.
 
@@ -124,6 +147,6 @@ Un texte a changé, un montant vous semble faux ? Ouvrez une issue avec la sourc
 
 ## Avertissement
 
-Projet open source indépendant, maintenu par l'équipe de [licenciementnet.com](https://licenciementnet.com/?utm_source=github&utm_medium=article&utm_campaign=home_202612&utm_content=readme-rules), sans lien avec l'administration, l'Urssaf ou le Conseil constitutionnel. Les résultats sont des estimations et ne constituent pas un conseil fiscal ou juridique. Avant de signer, faites vérifier votre situation par un professionnel.
+Projet open source indépendant, maintenu par l'équipe de [licenciementnet.com](https://licenciementnet.com/), sans lien avec l'administration, l'Urssaf ou le Conseil constitutionnel. Les résultats sont des estimations et ne constituent pas un conseil fiscal ou juridique. Avant de signer, faites vérifier votre situation par un professionnel.
 
 Licence [MIT](LICENSE).
