@@ -7,7 +7,7 @@ Calcul des indemnités de rupture en France, en Python, sans aucune dépendance 
 - **`isrc`** : indemnité de rupture conventionnelle des agents publics, décret n° 2026-746 ;
 - **`calendrier`** : dates de la rupture conventionnelle, de la signature au départ ou l'inverse.
 
-*[English version below](#english).*
+*English version below.*
 
 > **État du droit au 23 décembre 2026.** Le budget 2027 est considéré comme adopté, mais n'est pas promulgué. Le Conseil constitutionnel est saisi (affaire 2026-919 DC). `compare_retroactivity` calcule les deux issues pour les indemnités versées en 2026.
 
