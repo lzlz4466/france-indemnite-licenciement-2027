@@ -1,0 +1,33 @@
+{
+  "upload_type": "software",
+  "title": "france-indemnite-licenciement-2027: Open-Source Tax and Social Simulation Engine for French Severance Indemnities (2026-2027 Budget & Case 0XX)",
+  "version": "1.0.0",
+  "license": "mit",
+  "language": "fra",
+  "creators": [
+    {
+      "name": "LicenciementNet Project"
+    }
+  ],
+  "description": "<p>[FR] Moteur de calcul open source (TypeScript, licence MIT, zéro dépendance d'exécution) et barèmes sourcés (data/baremes-2026-2027.json) permettant de reproduire le calcul brut-net des indemnités de licenciement, de rupture conventionnelle et de PSE en France pour 2026 et 2027. Le modèle intègre le PASS 2026 (48 060 €) et 2027 (48 900 €, JORFTEXT000055159295), le plafonnement de l'exonération d'impôt à 1 PASS issu du PLF 2027 (Conseil constitutionnel saisi, affaire 2026-919 DC), la CSG/CRDS à 9,70 % sans abattement de 1,75 %, la contribution patronale de 40 % sur les ruptures conventionnelles (LFSS 2026, art. 15) et le système du quotient (case 0XX, CGI art. 163-0 A). Simulateur associé : https://licenciementnet.com/</p><p>[EN] Open-source TypeScript calculation engine (MIT license, zero runtime dependencies) and sourced statutory parameters (data/baremes-2026-2027.json) for modeling net payouts of French severance pay, mutual termination (rupture conventionnelle) and redundancy plans (PSE) in 2026 and 2027. Implements the 2026 PASS (€48,060) and 2027 PASS (€48,900, JORFTEXT000055159295), the PLF 2027 1 PASS income-tax cap under Constitutional Council review (case 2026-919 DC), 9.70% CSG/CRDS without the 1.75% allowance, the 40% employer contribution on mutual terminations (LFSS 2026, art. 15) and the Case 0XX income-splitting quotient (CGI art. 163-0 A). Companion calculator: https://licenciementnet.com/</p>",
+  "keywords": [
+    "France",
+    "severance pay",
+    "indemnité de licenciement",
+    "rupture conventionnelle",
+    "PLF 2027",
+    "PASS 2026",
+    "PASS 2027",
+    "case 0XX",
+    "CSG CRDS",
+    "open source tax calculator"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://licenciementnet.com/",
+      "scheme": "url",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
