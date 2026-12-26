@@ -1,0 +1,11 @@
+*
+!python/
+!python/pyproject.toml
+!python/README.md
+!python/LICENSE
+!python/MANIFEST.in
+!python/src/
+!python/src/**
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
