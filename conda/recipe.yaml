@@ -1,0 +1,56 @@
+context:
+  name: france-indemnite-licenciement
+  version: "1.0.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/ad/2c/1ba8e70a9dae2af42a460b5ad00e4a4e7978909e3e8afb89ea8450e1e7ef/france_indemnite_licenciement-${{ version }}.tar.gz
+  sha256: a83a84d65f2d78d70205b6f4b065aaa79401527af56d309b1f449c5a366d3591
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python >=3.9
+    - setuptools >=77.0.3
+    - pip
+  run:
+    - python >=3.9
+
+tests:
+  - python:
+      imports:
+        - france_indemnite_licenciement
+        - france_indemnite_licenciement.legale
+        - france_indemnite_licenciement.fiscalite
+        - france_indemnite_licenciement.isrc
+        - france_indemnite_licenciement.calendrier
+      pip_check: true
+  - script:
+      - python -c "import france_indemnite_licenciement as f; assert f.compute_legal_indemnity(salary12=4500, years=12, months=6).amount == 15000.0"
+      - python -c "import france_indemnite_licenciement as f; r = f.simulate(year=2026, rupture_type='rupture_conventionnelle', total=100000, annual_salary=55000, legal_amount=15000, household_income=45000); assert round(r.net, 2) == 76173.0"
+      - python -c "import france_indemnite_licenciement as f; r = f.compute_isrc('titulaire', rba=50000, years=15, months=6); assert (round(r.current.floor), round(r.current.ceiling)) == (11111, 31250)"
+
+about:
+  homepage: https://licenciementnet.com/
+  summary: French severance pay, 2026-2027 tax (PASS, case 0XX, CSG/CRDS), public-sector ISRC, and mutual termination calendar.
+  description: |
+    Zero-dependency, typed Python library for French employment termination
+    calculations: statutory severance pay (Code du travail art. L1234-9 and
+    R1234-1 to R1234-4), 2026-2027 income tax with the 1 PASS cap and case 0XX
+    quotient, CSG/CRDS, 40% employer contribution on rupture conventionnelle,
+    public-sector ISRC under decree 2026-746, and mutual termination timelines.
+  license: MIT
+  license_file: LICENSE
+  documentation: https://licenciementnet.com/
+  repository: https://github.com/lzlz4466/france-indemnite-licenciement-2027
+
+extra:
+  recipe-maintainers:
+    - lzlz4466

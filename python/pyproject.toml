@@ -38,6 +38,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.scripts]
+france-indemnite = "france_indemnite_licenciement.cli:main"
+
 [project.urls]
 Homepage = "https://licenciementnet.com/"
 "Simulateur fiscal 2027" = "https://licenciementnet.com/"
